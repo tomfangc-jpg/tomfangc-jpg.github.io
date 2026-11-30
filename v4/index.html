@@ -40,7 +40,7 @@
       .wrap { width: var(--page); margin-inline: auto; }
       .topbar {
         position: sticky; top: 0; z-index: 20; height: 68px;
-        display: flex; align-items: center; justify-content: space-between;
+        display: flex; align-items: center; justify-content: flex-start; gap: clamp(16px, 3vw, 38px);
         padding-inline: max(36px, calc((100vw - 1240px) / 2));
         background: rgba(5, 5, 5, .82); border-bottom: 1px solid rgba(255,255,255,.08);
         backdrop-filter: blur(18px);
@@ -214,10 +214,10 @@
   </head>
   <body>
     <header class="topbar">
+      <a class="brand" href="#home" aria-label="方成主页"><span class="brand-mark">成</span><span class="brand-name">方成 · 个人作品集</span></a>
       <nav class="nav" aria-label="主导航">
         <a href="#home">首页</a><a href="#work">项目</a><a href="#creator">个人账号</a><a href="#about">简历</a>
       </nav>
-      <a class="brand" href="#home" aria-label="方成主页"><span class="brand-mark">成</span><span class="brand-name">方成 · 个人作品集</span></a>
     </header>
 
     <main>
