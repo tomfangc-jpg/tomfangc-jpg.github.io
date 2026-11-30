@@ -47,7 +47,10 @@
   function paint() {
     context.clearRect(0, 0, width, height);
     dots.forEach((dot, i) => {
-      const amount = dot.target ? progress[dot.side] : 0;
+      const reveal = progress[dot.side] ?? 0;
+      const delay = (i % 19) * .012;
+      const stagger = Math.max(0, (reveal - delay) / (1 - delay));
+      const amount = dot.target ? stagger * stagger * (3 - 2 * stagger) : 0;
       const x = dot.x + ((dot.target?.x ?? dot.x) - dot.x) * amount;
       const y = dot.y + ((dot.target?.y ?? dot.y) - dot.y) * amount;
       context.globalAlpha = .32 + .55 * amount;

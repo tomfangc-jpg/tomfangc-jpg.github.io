@@ -2,6 +2,7 @@
   const panels = document.querySelectorAll('.result-transition, .scroll-pop-anchor');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   function animatePanel(transition) {
+    const isSocial = transition.classList.contains("social-grid");
     let frame = 0;
     let previousTime = 0;
     let position = 1;
@@ -35,7 +36,7 @@
     function sync(immediate = false) {
       const viewportHeight = document.documentElement.clientHeight;
       const top = transition.getBoundingClientRect().top;
-      const travel = Math.min(310, viewportHeight * .42);
+      const travel = isSocial ? viewportHeight * .64 : Math.min(310, viewportHeight * .42);
       const progress = Math.max(0, Math.min(1, (viewportHeight * .96 - top) / travel));
       target = reducedMotion.matches ? 1 : progress * progress * (3 - 2 * progress);
 

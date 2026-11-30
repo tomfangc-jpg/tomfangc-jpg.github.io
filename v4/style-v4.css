@@ -247,7 +247,7 @@ html, body { background: var(--bg); }
   color: #fff;
 }
 .project-layout .case-filters .filter-button[data-filter]::before {
-  background: linear-gradient(265deg, #565759, #323335 49%, #18191a);
+  background: linear-gradient(270deg, #fff 0%, #d5d6da 10%, #777a80 27%, #2e3034 53%, #121315 82%);
   opacity: 1;
   transform: translateX(101%);
   transition: transform .78s cubic-bezier(.45, 0, .22, 1);
@@ -365,4 +365,8 @@ html, body { background: var(--bg); }
 .project-layout .case-filters .filter-button[data-filter] { overflow: hidden; }
 @media (max-width: 540px) {
   .topbar .brand-name { display: none; }
+}
+
+.project-layout .case-filters .filter-button.is-current[data-filter] {
+  text-shadow: 0 1px 3px #090a0d, 0 0 3px #090a0d;
 }

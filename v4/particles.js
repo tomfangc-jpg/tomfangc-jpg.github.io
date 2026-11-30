@@ -27,6 +27,9 @@
           y: (row + .1 + Math.random() * .8) * spacing,
           phase: Math.random() * Math.PI * 2,
           strength: Math.random(),
+          response: 0,
+          offsetX: 0,
+          offsetY: 0,
         });
       }
     }
@@ -46,8 +49,8 @@
     const targetX = bounds?.width ? (pointer.x - bounds.left) * width / bounds.width : restingX;
     const targetY = bounds?.height ? (pointer.y - bounds.top) * height / bounds.height : restingY;
     // Two easing stages soften direction changes before the ring catches up.
-    const aim = 1 - Math.exp(-dt * (active ? 6.5 : 3.8));
-    const follow = 1 - Math.exp(-dt * (active ? 5.2 : 3.2));
+    const aim = 1 - Math.exp(-dt * (active ? 8 : 3.4));
+    const follow = 1 - Math.exp(-dt * (active ? 6.2 : 2.8));
     field.aimX += (targetX - field.aimX) * aim;
     field.aimY += (targetY - field.aimY) * aim;
     field.x += (field.aimX - field.x) * follow;
@@ -69,7 +72,12 @@
       const contour = radius * (1 + .13 * Math.sin(2 * angle - seconds * .77)
         + .079 * Math.cos(3 * angle + seconds * .92) + .035 * Math.sin(5 * angle - seconds * .64));
       const distance = Math.hypot(dx, dy);
-      const edge = Math.exp(-(((distance - contour) / band) ** 2));
+      const ripple = span * .09 * Math.sin(point.phase + seconds * .63);
+      const influence = Math.exp(-(((distance - contour + ripple) / band) ** 2));
+      const rate = (influence > point.response ? 9 : 4) * (.66 + point.strength * .68);
+      const ease = 1 - Math.exp(-dt * rate);
+      point.response += (influence - point.response) * ease;
+      const edge = point.response;
       const flow = Math.sin(point.x * .008 + seconds * .53) + Math.cos(point.y * .012 - seconds * .38);
       const base = (dark ? .31 : .28) + point.strength * .30 + .04 * Math.sin(point.phase + seconds * .52);
       const alpha = base + edge * (.52 + point.strength * .46);
@@ -80,8 +88,11 @@
       const beat = .5 + .5 * Math.sin(point.phase + seconds * (.85 + .65 * point.strength) + flow);
       const depth = .5 + .5 * Math.cos(point.phase * 1.7 + seconds * .79 - angle);
       const shift = edge * span * (.09 + .09 * depth);
-      const x = point.x + nx * shift + (3 + 4 * depth) * flow;
-      const y = point.y + ny * shift + (3 + 4 * depth) * Math.cos(point.x * .011 + seconds * .62);
+      const curl = span * .044 * edge * Math.sin(point.phase + seconds * .79);
+      point.offsetX += (nx * shift - ny * curl - point.offsetX) * ease;
+      point.offsetY += (ny * shift + nx * curl - point.offsetY) * ease;
+      const x = point.x + point.offsetX + (3 + 4 * depth) * flow;
+      const y = point.y + point.offsetY + (3 + 4 * depth) * Math.cos(point.x * .011 + seconds * .62);
       // A rounded stroke with nearly coincident endpoints reads as a pinpoint.
       // Only a fraction of points stretch at any instant, even on the moving rim.
       const length = .055 + beat ** 2.8 * (.26 + edge * 2.2) * (.48 + .52 * point.strength);
