@@ -50,7 +50,7 @@
       const amount = dot.target ? progress[dot.side] : 0;
       const x = dot.x + ((dot.target?.x ?? dot.x) - dot.x) * amount;
       const y = dot.y + ((dot.target?.y ?? dot.y) - dot.y) * amount;
-      context.globalAlpha = .25 + .55 * amount;
+      context.globalAlpha = .32 + .55 * amount;
       context.fillStyle = amount > .15 || i % 9 === 0 ? colors[i % colors.length] : '#353a42';
       context.beginPath();
       context.arc(x, y, 1 + .55 * amount, 0, 2 * Math.PI);

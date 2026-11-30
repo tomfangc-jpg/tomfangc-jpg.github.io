@@ -71,7 +71,7 @@
       const distance = Math.hypot(dx, dy);
       const edge = Math.exp(-(((distance - contour) / band) ** 2));
       const flow = Math.sin(point.x * .008 + seconds * .53) + Math.cos(point.y * .012 - seconds * .38);
-      const base = (dark ? .23 : .21) + point.strength * .30 + .04 * Math.sin(point.phase + seconds * .52);
+      const base = (dark ? .31 : .28) + point.strength * .30 + .04 * Math.sin(point.phase + seconds * .52);
       const alpha = base + edge * (.52 + point.strength * .46);
 
       const direction = angle + .27 * flow + .12 * Math.sin(point.phase + seconds);
@@ -88,7 +88,7 @@
       const hue = .5 + .5 * Math.sin(angle * 1.8 + flow * .68 + seconds * .38 + .58 * Math.sin(point.phase + seconds * .64));
       context.strokeStyle = palette[Math.round(hue * (palette.length - 1))];
       context.globalAlpha = Math.min(.98, alpha * (.77 + .23 * depth));
-      context.lineWidth = .73 + point.strength * .49 + depth * (.34 + .45 * edge);
+      context.lineWidth = .97 + point.strength * .49 + depth * (.34 + .45 * edge);
       context.beginPath();
       context.moveTo(x - nx * length, y - ny * length);
       context.lineTo(x + nx * length, y + ny * length);
@@ -173,6 +173,7 @@
   document.querySelectorAll('#creator .social-card').forEach((card, index) => {
     mount(card, 'account', index === 0 ? .77 : .65, .34, true);
   });
+  mount(document.querySelector('.proof-steps'), 'proof-card', .52, .49, true);
   mount(document.querySelector('.proof-band'), 'proof', .77, .32);
 
   mount(document.querySelector('#contact'), 'contact', .75, .52);

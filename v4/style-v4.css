@@ -249,11 +249,11 @@ html, body { background: var(--bg); }
 .project-layout .case-filters .filter-button[data-filter]::before {
   background: linear-gradient(265deg, #565759, #323335 49%, #18191a);
   opacity: 1;
-  clip-path: inset(0 0 0 100% round 999px);
-  transition: clip-path .54s cubic-bezier(.22,.72,.24,1);
+  transform: translateX(101%);
+  transition: transform .78s cubic-bezier(.45, 0, .22, 1);
 }
 .project-layout .case-filters .filter-button.is-current[data-filter]::before {
-  clip-path: inset(0 0 0 0 round 999px);
+  transform: translateX(0);
 }
 #work .section-heading h2 {
   font-family: var(--display-font);
@@ -332,4 +332,37 @@ html, body { background: var(--bg); }
 #contact .contact-panel { background: rgba(255, 255, 255, .87); }
 @media (prefers-reduced-motion: reduce) {
   .proof-title .floating-letter { animation: none; }
+}
+
+/* Give all four navigation links room at the left of the header. */
+.topbar .nav { gap: clamp(12px, 3vw, 36px); white-space: nowrap; }
+.topbar .nav a:nth-child(n) { display: inline; }
+
+#creator .social-card .account-side, #creator .social-card.xhs .account-side {
+  --text: #17191e;
+  --green: #245eb5;
+  background: var(--bg);
+  border-color: var(--line);
+  color: var(--text);
+}
+#creator .social-card .account-side .account-metrics div { border-color: var(--line); }
+#creator .social-card .account-side :is(.account-metrics span, .account-period) { color: #525862; }
+#creator .social-card .account-side :is(.social-link, .button) {
+  background: #f4f6f9;
+  border-color: #dbe1e8;
+  color: #232831;
+}
+#creator .social-card .account-side :is(.social-link, .button):hover {
+  background: #e9eef5;
+  border-color: #b7c6da;
+}
+
+.scroll-pop-anchor > :is(.social-card, .proof-steps) {
+  transform: translateY(var(--panel-rise, 0px)) scale(var(--panel-scale, 1));
+  transform-origin: center top;
+}
+.proof-steps { position: relative; isolation: isolate; overflow: hidden; }
+.project-layout .case-filters .filter-button[data-filter] { overflow: hidden; }
+@media (max-width: 540px) {
+  .topbar .brand-name { display: none; }
 }
