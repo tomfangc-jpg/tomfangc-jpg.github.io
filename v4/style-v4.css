@@ -357,7 +357,7 @@ html, body { background: var(--bg); }
   border-color: #b7c6da;
 }
 
-.scroll-pop-anchor > :is(.social-card, .proof-steps) {
+.scroll-pop-anchor > :is(.social-grid, .proof-steps) {
   transform: translateY(var(--panel-rise, 0px)) scale(var(--panel-scale, 1));
   transform-origin: center top;
 }
