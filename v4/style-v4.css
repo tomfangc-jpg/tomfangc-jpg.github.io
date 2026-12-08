@@ -370,3 +370,24 @@ html, body { background: var(--bg); }
 .project-layout .case-filters .filter-button.is-current[data-filter] {
   text-shadow: 0 1px 3px #090a0d, 0 0 3px #090a0d;
 }
+
+@media (max-width: 760px) {
+  #work .project-layout { display: block; }
+  #work .project-layout > .case-filters {
+    overflow-anchor: none;
+    position: sticky;
+    top: 60px;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding-block: 8px;
+    background: var(--bg);
+  }
+  #work .case-filters .filter-button {
+    height: 44px;
+    padding-inline: 5px;
+    line-height: 1.2;
+  }
+  #work .case-row { scroll-margin-top: 132px; }
+}
